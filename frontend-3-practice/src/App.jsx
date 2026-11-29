@@ -1,59 +1,90 @@
-// App — корневой компонент приложения.
-//
-// ЗАДАНИЕ
-// --------
-// Перенесите свою страницу выбора даты и времени из нативного JS
-// на React. У вас уже есть:
-//   - готовая вёрстка (HTML);
-//   - готовые стили (CSS);
-//   - рабочий код на нативном JS (валидация дат, рендер календаря,
-//     обработчики кликов, выбор слота).
-//
-// Теперь нужно то же самое сделать в React.
-//
-// ЧТО НУЖНО СДЕЛАТЬ
-// ------------------
-// 1. Разбить страницу на компоненты. Как именно — решайте сами.
-//    Обычно выделяют: шапку, подвал, календарь, сетку слотов,
-//    нижнюю панель.
-//
-// 2. Перенести вёрстку из HTML в JSX. Стили оставить как есть,
-//    просто положить их в тот же проект (например, в src/styles/
-//    или рядом с компонентами).
-//
-// 3. Заменить нативное состояние (переменные + прямые манипуляции
-//    с DOM) на useState. Какие именно данные должны жить в состоянии —
-//    подумайте сами. Скорее всего: текущий месяц, выбранный день,
-//    выбранное время, массив слотов.
-//
-// 4. Рендер календаря и слотов делать через JSX и .map(),
-//    без innerHTML и querySelector.
-//
-// 5. Обработчики кликов — через onClick прямо в JSX,
-//    без addEventListener.
-//
-// 6. Функции для работы с датами, которые вы уже написали
-//    на нативном JS (построение сетки календаря, сравнение дат,
-//    проверка «не раньше сегодня»), можно переиспользовать.
-//    Они чистые — не зависят от React. Создайте файл
-//    src/utils/date.js и перенесите их туда.
-//
-//
-// ПОДСКАЗКА
-// ---------
-// Если что-то не работает или непонятно, как перевести нативный
-// код на React — вернитесь к лекции. Там разбирались все
-// основные приёмы: состояние, пропсы, рендер списков, колбэки.
-//
-// Ниже — пустой каркас. Здесь можно начать писать.
+import { useState } from "react";
+import Header from "./components/Header.jsx";
+import PageHeading from "./components/PageHeading.jsx";
+import CalendarCard from "./components/CalendarCard.jsx";
+import TimeSlots from "./components/TimeSlots.jsx";
+import BookingSummary from "./components/BookingSummary.jsx";
+import Footer from "./components/Footer.jsx";
+import { getSlotsForDate } from "./data/date.js";
 
-function App() {
+export default function App() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const [currentMonth, setCurrentMonth] = useState(today.getMonth());
+  const [currentYear, setCurrentYear] = useState(today.getFullYear());
+  const [selectedDay, setSelectedDay] = useState(today.getDate());
+  const [selectedTime, setSelectedTime] = useState(null);
+  const [slots, setSlots] = useState(() =>
+    getSlotsForDate(today.getDate(), today.getMonth(), today.getFullYear())
+  );
+
+  function handleDayClick(day) {
+    setSelectedDay(day);
+    setSelectedTime(null);
+    setSlots(getSlotsForDate(day, currentMonth, currentYear));
+  }
+
+  function handleTimeClick(time) {
+    setSelectedTime(time);
+  }
+
+  function handleMonthChange(direction) {
+    const nextDate = new Date(currentYear, currentMonth + direction, 1);
+    const firstDayOfCurrentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+
+    if (nextDate < firstDayOfCurrentMonth) return;
+
+    const daysInNextMonth = new Date(
+      nextDate.getFullYear(), nextDate.getMonth() + 1, 0
+    ).getDate();
+    const nextSelectedDay = selectedDay
+      ? Math.min(selectedDay, daysInNextMonth)
+      : null;
+
+    setCurrentMonth(nextDate.getMonth());
+    setCurrentYear(nextDate.getFullYear());
+    setSelectedDay(nextSelectedDay);
+    setSelectedTime(null);
+    setSlots(nextSelectedDay
+      ? getSlotsForDate(nextSelectedDay, nextDate.getMonth(), nextDate.getFullYear())
+      : []);
+  }
+
   return (
-    <div>
-      {/* Начните отсюда. Например, разметьте .page, добавьте шапку,
-            основную область, подвал. */}
+    <div className="site-shell">
+      <Header />
+      <main className="booking-main" id="top">
+        <PageHeading />
+        <section className="booking-content" aria-label="Календарь и свободное время">
+          <CalendarCard
+            currentMonth={currentMonth}
+            currentYear={currentYear}
+            selectedDay={selectedDay}
+            selectedMonth={currentMonth}
+            selectedYear={currentYear}
+            today={today}
+            onSelectDay={handleDayClick}
+            onChangeMonth={handleMonthChange}
+          />
+          <TimeSlots
+            slots={slots}
+            selectedTime={selectedTime}
+            selectedDay={selectedDay}
+            selectedMonth={currentMonth}
+            selectedYear={currentYear}
+            onSelectTime={handleTimeClick}
+          />
+        </section>
+        <BookingSummary
+          selectedDay={selectedDay}
+          selectedMonth={currentMonth}
+          selectedYear={currentYear}
+          selectedTime={selectedTime}
+        />
+        <p className="privacy-note">Бесплатная отмена записи за 24 часа до визита</p>
+      </main>
+      <Footer />
     </div>
   );
 }
-
-export default App;
