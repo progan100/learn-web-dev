@@ -1,14 +1,167 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <!-- Перенесите вашу верстку. Удалите статичные данные. Подключите скрипт -->
-    </div>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Выбор даты и времени для записи в салон красоты ÉLAIRE.">
+  <title>Выбор даты и времени — ÉLAIRE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="ÉLAIRE — на главную">ÉLAIRE</a>
+
+      <nav class="main-nav" aria-label="Главная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#masters">Мастера</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a class="login-link" href="#login">Войти</a>
+    </header>
+
+    <main class="booking-main" id="top">
+      <div class="page-heading">
+        <div class="heading-copy">
+          <a class="back-link" href="#services" aria-label="Вернуться к выбору услуги">
+            <span aria-hidden="true">←</span>
+          </a>
+          <div>
+            <p class="eyebrow">ЗАПИСЬ В ÉLAIRE</p>
+            <h1>Выбор даты и времени</h1>
+            <p class="heading-note">Выберите удобный день и свободное время для визита</p>
+          </div>
+        </div>
+
+        <ol class="progress-steps" aria-label="Этапы записи">
+          <li class="progress-step is-complete">
+            <span class="step-number" aria-hidden="true">✓</span>
+            <span class="step-caption">Услуга</span>
+          </li>
+          <li class="progress-connector" aria-hidden="true"></li>
+          <li class="progress-step is-current" aria-current="step">
+            <span class="step-number">2</span>
+            <span class="step-caption">Дата и время</span>
+          </li>
+          <li class="progress-connector" aria-hidden="true"></li>
+          <li class="progress-step">
+            <span class="step-number">3</span>
+            <span class="step-caption">Подтверждение</span>
+          </li>
+        </ol>
+      </div>
+
+      <section class="booking-content" aria-label="Календарь и свободное время">
+        <section class="calendar-card" aria-labelledby="calendar-title">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">ВЫБЕРИТЕ ДЕНЬ</p>
+              <h2 id="calendar-title">Календарь</h2>
+            </div>
+            <div class="month-controls" aria-label="Переключение месяца">
+              <button class="month-arrow" type="button" aria-label="Предыдущий месяц">‹</button>
+              <button class="month-arrow" type="button" aria-label="Следующий месяц">›</button>
+            </div>
+          </div>
+
+          <div class="calendar-grid" role="group" aria-label="Декабрь 2026 года">
+            <span class="weekday">ПН</span><span class="weekday">ВТ</span><span class="weekday">СР</span>
+            <span class="weekday">ЧТ</span><span class="weekday">ПТ</span><span class="weekday">СБ</span><span class="weekday">ВС</span>
+
+            <span class="day is-muted">30</span>
+            <span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span>
+            <span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span><span class="day">13</span>
+            <span class="day">14</span><span class="day">15</span><span class="day">16</span><span class="day is-selected" aria-current="date">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span>
+            <span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span>
+            <span class="day">28</span><span class="day">29</span><span class="day">30</span><span class="day">31</span><span class="day is-muted">1</span><span class="day is-muted">2</span><span class="day is-muted">3</span>
+          </div>
+
+          <div class="calendar-legend" aria-label="Обозначения календаря">
+            <span><i class="legend-dot dot-available"></i> Есть свободное время</span>
+            <span><i class="legend-dot dot-selected"></i> Выбранная дата</span>
+          </div>
+        </section>
+
+        <section class="time-card" aria-labelledby="time-title">
+          <div class="card-heading time-heading">
+            <div>
+              <p class="card-kicker">ЧЕТВЕРГ, 17 ДЕКАБРЯ</p>
+              <h2 id="time-title">Доступное время</h2>
+            </div>
+            <span class="availability-count">8 свободных мест</span>
+          </div>
+
+          <div class="time-period">
+            <span class="period-icon" aria-hidden="true">☀</span>
+            <span>Утро</span>
+            <span class="period-line"></span>
+          </div>
+          <div class="time-grid" aria-label="Утреннее время">
+            <button class="time-slot" type="button">10:00</button>
+            <button class="time-slot" type="button">10:30</button>
+            <button class="time-slot is-busy" type="button" disabled aria-disabled="true">11:00</button>
+            <button class="time-slot" type="button">11:30</button>
+          </div>
+
+          <div class="time-period afternoon-period">
+            <span class="period-icon" aria-hidden="true">◷</span>
+            <span>День</span>
+            <span class="period-line"></span>
+          </div>
+          <div class="time-grid" aria-label="Дневное время">
+            <button class="time-slot is-selected" type="button" aria-pressed="true">12:00</button>
+            <button class="time-slot" type="button">13:00</button>
+            <button class="time-slot" type="button">14:30</button>
+            <button class="time-slot" type="button">15:00</button>
+            <button class="time-slot" type="button">15:30</button>
+          </div>
+
+          <p class="busy-note"><span class="busy-swatch" aria-hidden="true"></span> Время занято</p>
+        </section>
+      </section>
+
+      <section class="selection-summary" aria-label="Сводка выбранного времени">
+        <div class="summary-icon" aria-hidden="true">✓</div>
+        <div class="summary-copy">
+          <span class="summary-label">ВЫ ВЫБРАЛИ</span>
+          <p class="summary-value">Четверг, 17 декабря 2026 <span>·</span> 12:00</p>
+        </div>
+        <a class="continue-button" href="#confirmation">Далее <span aria-hidden="true">→</span></a>
+      </section>
+
+      <p class="privacy-note">Бесплатная отмена записи за 24 часа до визита</p>
+    </main>
+
+    <footer class="site-footer" id="contacts">
+      <div class="footer-main">
+        <div class="footer-about">
+          <a class="footer-brand" href="#top">ÉLAIRE</a>
+          <p>Пространство красоты и гармонии в самом сердце города. Дарим моменты заботы о себе и подчеркиваем вашу уникальность.</p>
+        </div>
+        <div class="footer-column" id="services">
+          <h2>УСЛУГИ</h2>
+          <a href="#hair">Стрижки и укладки</a>
+          <a href="#nails">Маникюр и педикюр</a>
+          <a href="#spa">Спа и массаж</a>
+        </div>
+        <div class="footer-column">
+          <h2>КОНТАКТЫ</h2>
+          <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+          <span>ул. Пречистенка, 12, Москва</span>
+          <span>Ежедневно: 10:00–22:00</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ÉLAIRE Beauty &amp; Wellness. Все права защищены.</span>
+        <div><a href="#privacy">Политика конфиденциальности</a><span aria-hidden="true">·</span><a href="#offer">Публичная оферта</a></div>
+      </div>
+    </footer>
+  </div>
+</body>
 </html>
